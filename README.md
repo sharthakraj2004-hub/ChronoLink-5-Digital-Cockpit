@@ -4,7 +4,7 @@
 **Members:** Sharthak Raj, Pratham P Anandhalli, Adarsh M\
 **Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)
 
-A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare `ESP32-S3-Touch-LCD-5` (`800×480` RGB565 parallel display)** integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
+A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare `ESP32-S3-No-Touch-LCD-5` (`800×480` RGB565 parallel display)** integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
 
 ---
 
@@ -27,7 +27,7 @@ A full-stack embedded automotive dashboard and Android companion ecosystem built
 
 ## 1. Hardware Setup, Dashboard UI & Bench Results
 
-### Full Bench Prototype (`ESP32-S3-Touch-LCD-5` + `ADS1115` + `PCF8574T`)
+### Full Bench Prototype (`ESP32-S3-No-Touch-LCD-5` + `ADS1115` + `PCF8574T`)
 
 | Full Bench Workstation Setup | Breadboard I2C Peripherals (`ADS1115` & `PCF8574T`) | Veroboard Permanent I2C Module |
 | :---: | :---: | :---: |
