@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_green">#22C55E</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="bg_card">#141E28</color>
+    <color name="bg_chip">#1E2D3D</color>
+    <color name="bg_screen">#0B1117</color>
+    <color name="border_subtle">#253647</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="track_muted">#223142</color>
+    <string name="action_authorize_osmand">Authorize OsmAnd</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_grant_permissions">Grant Permissions</string>
+    <string name="action_next_step">Next Step</string>
+    <string name="action_pause_route">Pause</string>
+    <string name="action_reconnect_osmand">Reconnect OsmAnd</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_reset_idle">Reset Idle</string>
+    <string name="action_resume_route">Resume</string>
+    <string name="action_scan_connect">Scan &amp; Connect</string>
+    <string name="action_start_route">Start Route</string>
+    <string name="app_name">Cluster BLE Companion</string>
+    <string name="nav_card_title">Turn-by-Turn Navigation</string>
+    <string name="notification_channel_desc">Keeps turn-by-turn navigation and cluster telemetry synced over BLE.</string>
+    <string name="notification_channel_name">Cluster BLE Link</string>
+    <string name="osmand_status_default">OsmAnd not connected.</string>
+    <string name="source_demo">Demo</string>
+    <string name="source_osmand">OsmAnd</string>
+    <style name="Theme.ClusterCompanion" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorOnPrimary">@color/bg_screen</item>
+        <item name="android:windowBackground">@color/bg_screen</item>
+        <item name="android:statusBarColor">@color/bg_screen</item>
+        <item name="android:navigationBarColor">@color/bg_screen</item>
+    </style>
+</resources>

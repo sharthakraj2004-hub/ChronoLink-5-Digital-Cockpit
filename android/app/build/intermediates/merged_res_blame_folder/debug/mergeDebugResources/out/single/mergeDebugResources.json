@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.visteon.cluster.companion.app-debug-33:/drawable_ic_cluster_link.xml.flat",
+        "source": "com.visteon.cluster.companion.app-main-35:/drawable/ic_cluster_link.xml"
+    },
+    {
+        "merged": "com.visteon.cluster.companion.app-debug-33:/layout_activity_main.xml.flat",
+        "source": "com.visteon.cluster.companion.app-main-35:/layout/activity_main.xml"
+    }
+]

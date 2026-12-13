@@ -1,0 +1,236 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.visteon.cluster.companion"
+4    android:versionCode="1"
+5    android:versionName="0.4.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Legacy Bluetooth + Location permissions strictly capped at Android 11 (API <= 30) -->
+12    <uses-permission
+12-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:6:5-8:38
+13        android:name="android.permission.BLUETOOTH"
+13-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:7:9-52
+14        android:maxSdkVersion="30" />
+14-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:8:9-35
+15    <uses-permission
+15-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:9:5-11:38
+16        android:name="android.permission.BLUETOOTH_ADMIN"
+16-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:10:9-58
+17        android:maxSdkVersion="30" />
+17-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:11:9-35
+18    <uses-permission
+18-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:12:5-14:38
+19        android:name="android.permission.ACCESS_COARSE_LOCATION"
+19-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:13:9-65
+20        android:maxSdkVersion="30" />
+20-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:14:9-35
+21    <uses-permission
+21-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:15:5-17:38
+22        android:name="android.permission.ACCESS_FINE_LOCATION"
+22-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:16:9-63
+23        android:maxSdkVersion="30" />
+23-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:17:9-35
+24
+25    <!-- Android 12+ (API 31+) Bluetooth permissions -->
+26    <uses-permission
+26-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:20:5-23:31
+27        android:name="android.permission.BLUETOOTH_SCAN"
+27-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:21:9-57
+28        android:usesPermissionFlags="neverForLocation" />
+28-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:22:9-55
+29    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+29-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:24:5-76
+29-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:24:22-73
+30
+31    <!-- Android 13+ notification + Android 14+ connectedDevice foreground service -->
+32    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+32-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:27:5-77
+32-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:27:22-74
+33    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+33-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:28:5-77
+33-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:28:22-74
+34    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+34-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:29:5-94
+34-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:29:22-91
+35
+36    <uses-feature
+36-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:31:5-33:35
+37        android:name="android.hardware.bluetooth_le"
+37-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:32:9-53
+38        android:required="true" />
+38-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:33:9-32
+39
+40    <!-- Android 11+ (API 30+) package visibility for OsmAnd AIDL IPC -->
+41    <queries>
+41-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:36:5-46:15
+42        <package android:name="net.osmand.plus" />
+42-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:37:9-51
+42-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:37:18-48
+43        <package android:name="net.osmand" />
+43-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:38:9-46
+43-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:38:18-43
+44        <package android:name="net.osmand.dev" />
+44-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:39:9-50
+44-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:39:18-47
+45
+46        <intent>
+46-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:40:9-42:18
+47            <action android:name="net.osmand.aidl.OsmandAidlServiceV2" />
+47-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:41:13-74
+47-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:41:21-71
+48        </intent>
+49        <intent>
+49-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:43:9-45:18
+50            <action android:name="net.osmand.aidl.REQUEST_PERMISSIONS" />
+50-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:44:13-74
+50-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:44:21-71
+51        </intent>
+52    </queries>
+53
+54    <permission
+54-->[androidx.core:core:1.13.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\620080e2b604ab73417670fd89e20084\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+55        android:name="com.visteon.cluster.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+55-->[androidx.core:core:1.13.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\620080e2b604ab73417670fd89e20084\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+56        android:protectionLevel="signature" />
+56-->[androidx.core:core:1.13.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\620080e2b604ab73417670fd89e20084\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+57
+58    <uses-permission android:name="com.visteon.cluster.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+58-->[androidx.core:core:1.13.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\620080e2b604ab73417670fd89e20084\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+58-->[androidx.core:core:1.13.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\620080e2b604ab73417670fd89e20084\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+59
+60    <application
+60-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:48:5-80:19
+61        android:allowBackup="false"
+61-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:49:9-36
+62        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+62-->[androidx.core:core:1.13.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\620080e2b604ab73417670fd89e20084\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+63        android:debuggable="true"
+64        android:extractNativeLibs="false"
+65        android:icon="@drawable/ic_cluster_link"
+65-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:50:9-49
+66        android:label="@string/app_name"
+66-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:51:9-41
+67        android:roundIcon="@drawable/ic_cluster_link"
+67-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:52:9-54
+68        android:supportsRtl="true"
+68-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:53:9-35
+69        android:testOnly="true"
+70        android:theme="@style/Theme.ClusterCompanion" >
+70-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:54:9-54
+71        <activity
+71-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:56:9-64:20
+72            android:name="com.visteon.cluster.companion.MainActivity"
+72-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:57:13-41
+73            android:exported="true"
+73-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:58:13-36
+74            android:launchMode="singleTop" >
+74-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:59:13-43
+75            <intent-filter>
+75-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:60:13-63:29
+76                <action android:name="android.intent.action.MAIN" />
+76-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:61:17-69
+76-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:61:25-66
+77
+78                <category android:name="android.intent.category.LAUNCHER" />
+78-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:62:17-77
+78-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:62:27-74
+79            </intent-filter>
+80        </activity>
+81
+82        <service
+82-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:66:9-74:19
+83            android:name="com.visteon.cluster.companion.ble.PhoneAlertListenerService"
+83-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:67:13-58
+84            android:exported="true"
+84-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:68:13-36
+85            android:label="Cluster Call &amp; Message Sync"
+85-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:69:13-60
+86            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+86-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:70:13-87
+87            <intent-filter>
+87-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:71:13-73:29
+88                <action android:name="android.service.notification.NotificationListenerService" />
+88-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:72:17-99
+88-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:72:25-96
+89            </intent-filter>
+90        </service>
+91        <service
+91-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:76:9-79:63
+92            android:name="com.visteon.cluster.companion.ble.ClusterBleService"
+92-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:77:13-50
+93            android:exported="false"
+93-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:78:13-37
+94            android:foregroundServiceType="connectedDevice" />
+94-->C:\Users\shart\Downloads\visteon-project-main\android\app\src\main\AndroidManifest.xml:79:13-60
+95
+96        <provider
+96-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+97            android:name="androidx.startup.InitializationProvider"
+97-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+98            android:authorities="com.visteon.cluster.companion.androidx-startup"
+98-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+99            android:exported="false" >
+99-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+100            <meta-data
+100-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+101                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+101-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+102                android:value="androidx.startup" />
+102-->[androidx.emoji2:emoji2:1.3.0] C:\Users\shart\.gradle\caches\8.11.1\transforms\24ca809d090882475229cd07b0858eb1\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+103            <meta-data
+103-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\shart\.gradle\caches\8.11.1\transforms\8d223b334f2b07a975652c42545227fb\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+104                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+104-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\shart\.gradle\caches\8.11.1\transforms\8d223b334f2b07a975652c42545227fb\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+105                android:value="androidx.startup" />
+105-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\shart\.gradle\caches\8.11.1\transforms\8d223b334f2b07a975652c42545227fb\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+106            <meta-data
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+107                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+108                android:value="androidx.startup" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+109        </provider>
+110
+111        <receiver
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+112            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+113            android:directBootAware="false"
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+114            android:enabled="true"
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+115            android:exported="true"
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+116            android:permission="android.permission.DUMP" >
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+117            <intent-filter>
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+118                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+119            </intent-filter>
+120            <intent-filter>
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+121                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+122            </intent-filter>
+123            <intent-filter>
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+124                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+124-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+124-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+125            </intent-filter>
+126            <intent-filter>
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+127                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+127-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+127-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\shart\.gradle\caches\8.11.1\transforms\fab1b08425cc0fa9866b016974a370de\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+128            </intent-filter>
+129        </receiver>
+130    </application>
+131
+132</manifest>

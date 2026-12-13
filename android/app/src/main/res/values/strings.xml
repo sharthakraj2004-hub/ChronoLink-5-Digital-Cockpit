@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cluster BLE Companion</string>
+    <string name="notification_channel_name">Cluster BLE Link</string>
+    <string name="notification_channel_desc">Keeps turn-by-turn navigation and cluster telemetry synced over BLE.</string>
+    <string name="action_scan_connect">Scan &amp; Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_start_route">Start Route</string>
+    <string name="action_pause_route">Pause</string>
+    <string name="action_resume_route">Resume</string>
+    <string name="action_next_step">Next Step</string>
+    <string name="action_reset_idle">Reset Idle</string>
+    <string name="action_grant_permissions">Grant Permissions</string>
+    <string name="nav_card_title">Turn-by-Turn Navigation</string>
+    <string name="source_demo">Demo</string>
+    <string name="source_osmand">OsmAnd</string>
+    <string name="action_authorize_osmand">Authorize OsmAnd</string>
+    <string name="action_reconnect_osmand">Reconnect OsmAnd</string>
+    <string name="osmand_status_default">OsmAnd not connected.</string>
+</resources>
