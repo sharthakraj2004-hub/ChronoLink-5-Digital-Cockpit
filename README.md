@@ -1,3 +1,13 @@
+# ChronoLink 5" Digital Cockpit — ESP32-S3 BLE Instrument Cluster & Android Companion
+
+**Team:** Team ChronoDrive  
+**Members:** Sharthak Raj, Pratham P Anandhalli, Adarsh M  
+**Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)  
+
+A complete dual-node digital automotive instrument cluster built on the **Waveshare `ESP32-S3-Touch-LCD-5` (`800×480` RGB565)** development board paired with a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
+
+---
+
 # Automotive Digital Instrument Cluster & BLE Companion System
 
 A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare ESP32-S3-Touch-LCD-5** (`800×480` RGB parallel display) integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
@@ -16,7 +26,7 @@ A full-stack embedded automotive dashboard and Android companion ecosystem built
  8. [How to Build & Flash Firmware (VS Code + PlatformIO)](#8-how-to-build--flash-firmware-vs-code--platformio)
  9. [How to Build & Install the Android App (Android Studio / Gradle)](#9-how-to-build--install-the-android-app-android-studio--gradle)
 10. [Serial Debug Console & Host Unit Testing](#10-serial-debug-console--host-unit-testing)
-11. [GitHub Upload Checklist](#11-github-upload-checklist)
+11. [Team & Contributions](#11-team--contributions)
 
 ---
 
@@ -402,16 +412,10 @@ chmod +x tests/run_host_tests.sh
 
 ---
 
-## 11. GitHub Upload Checklist
+## 11. Team & Contributions
 
-Before pushing to GitHub, verify your `.gitignore` excludes large build outputs (`.pio/`, `android/.gradle/`, `android/app/build/`):
-
-```powershell
-# Verify ignored folders are not staged
-git status
-
-# Stage all source, headers, docs, tests, Android app, and updated README.md
-git add .
-git commit -m "Complete ESP32-S3 instrument cluster firmware, I2C hardware integration, and Android companion app"
-git push -u origin main
-```
+| Team Member | Role / Focus Area |
+| :--- | :--- |
+| **Sharthak Raj** | Embedded C++ Firmware (`ESP32-S3`), I2C Sensor I/Os and ADC Data Acquisition |
+| **Pratham P Anandhalli** | BLE GATT Server |
+| **Adarsh M** | Android Companion App |
