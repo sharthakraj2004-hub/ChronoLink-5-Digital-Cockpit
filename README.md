@@ -301,7 +301,7 @@ $$
 2. **In-Gear Steep RPM (`gear 1..6`):** RPM scales steeply from idle (`1300 RPM`) to redline (`9500 RPM`) relative to the selected gear's speed cap:
 
 $$
-\text{RPM} = \text{clamp}\!\left(1300 + \left(\frac{v}{v_{\text{gear\_max}}}\right) \times 8200 \times k_{\text{mode}},\ 1300,\ 9500\right)
+\text{RPM} = \text{clamp}\!\left(1300 + \left(\frac{v}{v_{\text{gear max}}}\right) \times 8200 \times k_{\text{mode}},\ 1300,\ 9500\right)
 $$
 
 where $k_{\text{mode}} = 0.96$ (`ECO`), $1.00$ (`NORM`), and $1.03$ (`SPRT`).
