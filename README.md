@@ -216,7 +216,7 @@ ChronoLink-5-Digital-Cockpit/
                 ├── MainActivity.kt         # Activity lifecycle, permission flows & UI binding
                 ├── ble/
                 │   ├── BleConstants.kt     # Service & Characteristic UUID constants
-                │   ├── BleLinkController.kt# Connection state machine, MTU & retry handling
+                │   ├── BleLink.kt# Connection state machine, MTU & retry handling
                 │   ├── BlePermissions.kt   # Android 8–14 runtime BLE/Location permission checks
                 │   ├── ClusterBleManager.kt# Maps GATT events into reactive StateFlows
                 │   ├── ClusterBleService.kt# Foreground service bridging Nav, Alerts & BLE
@@ -335,9 +335,9 @@ $$
 
 * **IDE & Build System:** Visual Studio Code + **PlatformIO IDE** extension (`espressif32` platform, Arduino + ESP-IDF hybrid framework).
 * **Target Board Environment (`target_esp32s3_lcd5`):**
-  * MCU: `esp32-s3-devkitc-1` (`16 MB` Flash, `8 MB` OPI PSRAM, `240 MHz`).
-  * Build Flags: `-DCLUSTER_HAS_LCD=1 -DBOARD_HAS_PSRAM -DARDUINO_USB_CDC_ON_BOOT=1`.
-  * External Library Dependency: `h2zero/NimBLE-Arduino @ ^1.4.2` (in `platformio.ini`).
+  * MCU: `esp32-s3-devkitc1-n16r8` (`16 MB` Flash, `8 MB` OPI PSRAM, `240 MHz`).
+  * Build Flags: `-DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1 -DCORE_DEBUG_LEVEL=3 -DCLUSTER_HAS_LCD=1 -Iinclude`.
+  * External Library Dependency: `h2zero/NimBLE-Arduino @ 2.5.2` (in `platformio.ini`).
   * Local BSP Libraries: `ESP32_Display_Panel`, `ESP32_IO_Expander`, `esp-lib-utils` (in `lib_target/`).
 
 ### Android Companion App (Android Studio / Gradle)
