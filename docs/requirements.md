@@ -8,26 +8,26 @@
 
 ## 1. Objective
 
-Design and build a digital instrument cluster that shows vehicle data on a 5-inch display and communicates bidirectionally with an Android companion app over Bluetooth LE.
+Design and build a digital instrument cluster that shows vehicle data on a 5-inch No-Touch display and communicates bidirectionally with an Android companion app over Bluetooth LE.
 
 ## 2. Platform
 
-**Selected:** Waveshare `ESP32-S3-Touch-LCD-5` (`Rev 1.1`) — `ESP32-S3-WROOM-1` (`MCN16R8`).
+**Selected:** Waveshare `ESP32-S3-LCD-5` (`Rev 1.1`, **No-Touch** variant) — `ESP32-S3-WROOM-1` (`MCN16R8`).
 
 | Item | Detail |
 |------|--------|
 | MCU | ESP32-S3 (`ESP32-S3-WROOM-1`, `MCN16R8`), dual-core LX7, 240 MHz |
 | Wireless | WiFi + Bluetooth 5 (LE only) |
-| Display | 5-inch RGB parallel interface, 800×480 (`ST7262`, RGB565) |
+| Display | 5-inch RGB parallel interface, 800×480 (`ST7262`, RGB565, No-Touch `ESP_OPEN_TOUCH 0`) |
 | Memory | 16 MB Flash, 8 MB OPI PSRAM |
-| Onboard | CAN (`120R`), RS485 (`120R`), I2C (`SDA=8`, `SCL=9`), `CH422G` I/O expander, `GT911` touch controller, USB-C |
+| Onboard | CAN (`120R`), RS485 (`120R`), I2C (`SDA=8`, `SCL=9`), `CH422G` I/O expander, USB-C |
 | External I2C Peripherals | `7Semi ADS1115` 16-bit 4-Channel ADC (`0x48`) + `PCF8574T` 8-bit I/O Expander (`0x20`) on shared `I2C_NUM_0` |
 
 ## 3. Minimum Functional Requirements (All Complete)
 
 | ID | Requirement | Status | Implementation |
 |----|-------------|--------|----------------|
-| FR-1 | Support a 5-inch display | **Complete** | `800×480` RGB565 dashboard (`src/cluster_display.cpp`) on Waveshare `ESP32-S3-Touch-LCD-5` |
+| FR-1 | Support a 5-inch display | **Complete** | `800×480` RGB565 dashboard (`src/cluster_display.cpp`) on Waveshare `ESP32-S3-LCD-5` (No-Touch) |
 | FR-2 | Support 2 analog inputs: battery and fuel monitoring | **Complete** | `ADS1115` (`0x48`) `A1` (Fuel `0–20.0 L`) & `A2` (Battery `0–12.6 V`) via legacy `<driver/i2c.h>` |
 | FR-3 | Support Bluetooth LE | **Complete** | `NimBLE-Arduino 2.5.2` GATT Server (`Cluster-BLE`, MTU `256`) |
 | FR-4 | Connect to a phone app | **Complete** | Kotlin Android companion (`ClusterBleService` foreground service + `BleLink` state machine) |
@@ -58,7 +58,7 @@ Design and build a digital instrument cluster that shows vehicle data on a 5-inc
 
 | # | Item | Resolution |
 |---|------|------------|
-| 1 | Hardware platform | Waveshare `ESP32-S3-Touch-LCD-5` `Rev 1.1` (`MCN16R8`: 16 MB Flash, 8 MB PSRAM) + external `ADS1115` (`0x48`) & `PCF8574T` (`0x20`). |
+| 1 | Hardware platform | Waveshare `ESP32-S3-LCD-5` `Rev 1.1` No-Touch (`MCN16R8`: 16 MB Flash, 8 MB PSRAM, `ESP_OPEN_TOUCH 0`) + external `ADS1115` (`0x48`) & `PCF8574T` (`0x20`). |
 | 2 | Shared `I2C_NUM_0` driver conflict | `ESP32_IO_Expander` (`CH422G`) installs legacy `driver/i2c.h` on `SDA=8`/`SCL=9`. Implemented `src/hardware_inputs.cpp` exclusively with legacy `<driver/i2c.h>` calls (`i2c_master_write_to_device` / `i2c_master_read_from_device`) to eliminate `driver_ng` boot aborts. |
 | 3 | Navigation & alert sources | Kotlin Android companion supporting Google Maps `NotificationListenerService`, OsmAnd V2 AIDL, and built-in 6-Leg Demo Route Simulator, plus call/message alert forwarding. |
 | 4 | BLE vs. hardware state arbitration | Implemented per-field delta tracking in `applyAppControl()` so unrelated mobile notification packets do not clobber local `PCF8574T` button states. |
