@@ -294,31 +294,29 @@ All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/ma
 
 1. **Neutral Free-Revving (`gear == 0`):** Speed remains locked at `0 km/h` while RPM climbs steeply with throttle:
 
-   $$
-   \text{RPM}_{\text{neutral}} = 1300 + \text{effThrottle} \times 7200 \quad (\text{up to } 8500\text{ RPM})
-   $$
+$$
+\text{RPM}_{\text{neutral}} = 1300 + \text{effThrottle} \times 7200 \quad (\text{up to } 8500\text{ RPM})
+$$
 
 2. **In-Gear Steep RPM (`gear 1..6`):** RPM scales steeply from idle (`1300 RPM`) to redline (`9500 RPM`) relative to the selected gear's speed cap:
 
-   $$
-   \text{RPM} = \text{clamp}\!\left(1300 + \left(\frac{v}{v_{\text{gear\_max}}}\right) \times 8200 \times k_{\text{mode}},\ 1300,\ 9500\right)
-   $$
+$$
+\text{RPM} = \text{clamp}\!\left(1300 + \left(\frac{v}{v_{\text{gear\_max}}}\right) \times 8200 \times k_{\text{mode}},\ 1300,\ 9500\right)
+$$
 
-   where $k_{\text{mode}} = 0.96$ (`ECO`), $1.00$ (`NORM`), and $1.03$ (`SPRT`).
+where $k_{\text{mode}} = 0.96$ (`ECO`), $1.00$ (`NORM`), and $1.03$ (`SPRT`).
 
 3. **Instantaneous Fuel Economy (`FUEL RANGE` in `km/L`) & `EST RANGE` (`km`):**
-
    * In Neutral or at `0 km/h`, `fuel_economy_kmpl = 0.0` (`--.- km/L`) and `est_range_km = 0 km`.
-
    * In Gears `1`–`6`, each gear defines an optimal cruising speed ($v_{\text{cruise}} \in \{20, 38, 58, 78, 98, 112\}\text{ km/h}$) and base efficiency ($\eta_{\text{base}} \in \{16.5, 22.5, 27.5, 31.5, 34.5, 36.5\}\text{ km/L}$), adjusted for off-cruise deviation, aerodynamic drag above `120 km/h`, high-RPM enrichment above `6500 RPM`, and mode multiplier ($1.10\times$ `ECO`, $1.00\times$ `NORM`, $0.88\times$ `SPRT`):
 
-     $$
-     \eta_{\text{km/L}} = \text{clamp}\!\left((\eta_{\text{base}} - P_{\text{cruise}} - P_{\text{aero}} - P_{\text{rpm}}) \times M_{\text{mode}},\ 6.0,\ 45.0\right)
-     $$
+$$
+\eta_{\text{km/L}} = \text{clamp}\!\left((\eta_{\text{base}} - P_{\text{cruise}} - P_{\text{aero}} - P_{\text{rpm}}) \times M_{\text{mode}},\ 6.0,\ 45.0\right)
+$$
 
-     $$
-     \text{EST RANGE (km)} = \text{round}\!\left(\text{Fuel}_{\text{liters}} \times \eta_{\text{km/L}}\right)
-     $$
+$$
+\text{EST RANGE (km)} = \text{round}\!\left(\text{Fuel}_{\text{liters}} \times \eta_{\text{km/L}}\right)
+$$
 
 ---
 
