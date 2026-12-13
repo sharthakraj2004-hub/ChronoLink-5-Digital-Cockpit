@@ -27,7 +27,7 @@ A full-stack embedded automotive dashboard and Android companion ecosystem built
 
 ## 1. Hardware Setup, Dashboard UI & Bench Results
 
-### Full Bench Prototype (`ESP32-S3-No-Touch-LCD-5` + `ADS1115` + `PCF8574T`)
+### Full Bench Prototype (`ESP32-S3-No-Touch-LCD-5` No-Touch + `ADS1115` + `PCF8574T`)
 
 | Full Bench Workstation Setup | Breadboard I2C Peripherals (`ADS1115` & `PCF8574T`) | Veroboard Permanent I2C Module |
 | :---: | :---: | :---: |
@@ -215,19 +215,24 @@ ChronoLink-5-Digital-Cockpit/
             └── java/com/visteon/cluster/companion/
                 ├── MainActivity.kt         # Activity lifecycle, permission flows & UI binding
                 ├── ble/
+                │   ├── AndroidBleAdapter.kt# Android BluetoothGatt & scanner platform adapter
                 │   ├── BleConstants.kt     # Service & Characteristic UUID constants
-                │   ├── BleLink.kt# Connection state machine, MTU & retry handling
-                │   ├── BlePermissions.kt   # Android 8–14 runtime BLE/Location permission checks
+                │   ├── BleGattQueue.kt     # Serialized single-in-flight GATT operation queue
+                │   ├── BleLink.kt          # Connection state machine, MTU & retry handling
+                │   ├── BlePermissions.kt   # Android 8–16 runtime BLE/Location permission checks
                 │   ├── ClusterBleManager.kt# Maps GATT events into reactive StateFlows
                 │   ├── ClusterBleService.kt# Foreground service bridging Nav, Alerts & BLE
                 │   └── PhoneAlertListenerService.kt # Captures Google Maps TBT, calls & messages
                 ├── nav/
                 │   ├── NavSourceCoordinator.kt # Arbitrates Google Maps, OsmAnd & Demo sources
                 │   └── OsmAndAidlClient.kt # AIDL IPC client for live OsmAnd turn-by-turn data
+                │   └── OsmAndTurnMapper.kt # Maps OsmAnd turn types into protocol maneuver enums
                 ├── protocol/
                 │   ├── AppControlProtocol.kt # Encodes 6-byte AppControlFrame packets
                 │   ├── NavProtocol.kt      # Encodes binary navigation frames for ESP32-S3
                 │   └── TelemetryProtocol.kt# Decodes incoming battery/fuel telemetry packets
+                ├── sim/
+                │   └── DemoRouteSimulator.kt # Deterministic 6-leg indoor route simulator
                 └── ui/
                     └── ManeuverView.kt     # Custom vector canvas rendering turn maneuver arrows
 ```
