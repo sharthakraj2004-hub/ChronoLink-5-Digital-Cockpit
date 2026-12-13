@@ -1,40 +1,57 @@
 # ChronoLink 5" Digital Cockpit — ESP32-S3 BLE Instrument Cluster & Android Companion
 
-**Team:** Team ChronoDrive  
-**Members:** Sharthak Raj, Pratham P Anandhalli, Adarsh M  
-**Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)  
+**Team:** Team ChronoDrive\
+**Members:** Sharthak Raj, Pratham P Anandhalli, Adarsh M\
+**Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)
 
-A complete dual-node digital automotive instrument cluster built on the **Waveshare `ESP32-S3-Touch-LCD-5` (`800×480` RGB565)** development board paired with a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
-
----
-
-# Automotive Digital Instrument Cluster & BLE Companion System
-
-A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare ESP32-S3-Touch-LCD-5** (`800×480` RGB parallel display) integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
+A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare `ESP32-S3-Touch-LCD-5` (`800×480` RGB565 parallel display)** integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
 
 ---
 
 ## Table of Contents
 
- 1. [System Architecture Overview](#1-system-architecture-overview)
- 2. [Development Phases & Engineering Roadmap](#2-development-phases--engineering-roadmap)
- 3. [Complete Repository & File Hierarchy](#3-complete-repository--file-hierarchy)
- 4. [Hardware Pinout, I2C Bus & Sensor Mechanics](#4-hardware-pinout-i2c-bus--sensor-mechanics)
- 5. [Drivetrain, Gear-Speed Capping, RPM & Range Physics](#5-drivetrain-gear-speed-capping-rpm--range-physics)
- 6. [Dual-Authority Display Theme & BLE Delta Arbitration](#6-dual-authority-display-theme--ble-delta-arbitration)
- 7. [Software Stack, Toolchains & Dependencies](#7-software-stack-toolchains--dependencies)
- 8. [How to Build & Flash Firmware (VS Code + PlatformIO)](#8-how-to-build--flash-firmware-vs-code--platformio)
- 9. [How to Build & Install the Android App (Android Studio / Gradle)](#9-how-to-build--install-the-android-app-android-studio--gradle)
-10. [Serial Debug Console & Host Unit Testing](#10-serial-debug-console--host-unit-testing)
-11. [Team & Contributions](#11-team--contributions)
+ 1. [Hardware Setup, Dashboard UI & Bench Results](#1-hardware-setup-dashboard-ui--bench-results)
+ 2. [System Architecture Overview](#2-system-architecture-overview)
+ 3. [Development Phases & Engineering Roadmap](#3-development-phases--engineering-roadmap)
+ 4. [Complete Repository & File Hierarchy](#4-complete-repository--file-hierarchy)
+ 5. [Hardware Pinout, I2C Bus & Sensor Mechanics](#5-hardware-pinout-i2c-bus--sensor-mechanics)
+ 6. [Drivetrain, Gear-Speed Capping, RPM & Range Physics](#6-drivetrain-gear-speed-capping-rpm--range-physics)
+ 7. [Dual-Authority Display Theme & BLE Delta Arbitration](#7-dual-authority-display-theme--ble-delta-arbitration)
+ 8. [Software Stack, Toolchains & Dependencies](#8-software-stack-toolchains--dependencies)
+ 9. [How to Build & Flash Firmware (VS Code + PlatformIO)](#9-how-to-build--flash-firmware-vs-code--platformio)
+10. [How to Build & Install the Android App (Android Studio / Gradle)](#10-how-to-build--install-the-android-app-android-studio--gradle)
+11. [Serial Debug Console & Host Unit Testing](#11-serial-debug-console--host-unit-testing)
+12. [Team & Contributions](#12-team--contributions)
 
 ---
 
-## 1. System Architecture Overview
+## 1. Hardware Setup, Dashboard UI & Bench Results
+
+### Full Bench Prototype (`ESP32-S3-Touch-LCD-5` + `ADS1115` + `PCF8574T`)
+
+| Full Bench Workstation Setup | Breadboard I2C Peripherals (`ADS1115` & `PCF8574T`) | Veroboard Permanent I2C Module |
+| :---: | :---: | :---: |
+| ![Full Bench Setup](docs/Images/hardware_bench_full_setup_breadboard.jpeg) | ![Breadboard I2C Setup](docs/Images/hardware_I2C_peripherals_setup_breadboard.jpeg) | ![Veroboard I2C Setup](docs/Images/hardware_I2C_peripherals_setup_veroboard.jpeg) |
+
+### `800×480` RGB Cluster UI & Android BLE Companion App
+
+| Cluster UI — Dark Theme (`AUTO` / `MAN`) | Cluster UI — Light Theme (`AUTO` / `MAN`) | Android BLE Companion App |
+| :---: | :---: | :---: |
+| ![Cluster Dark Theme](docs/Images/cluster_lcd_dashboard_dark.jpeg) | ![Cluster Light Theme](docs/Images/cluster_lcd_dashboard_light.jpeg) | ![Android Companion App](docs/Images/android_companion_app.jpeg) |
+
+### End-to-End Hardware & Theme Switching Validation
+
+| Bench Test — Dark Theme (Breadboard) | Bench Test — Light Theme (Breadboard) | Bench Test — Dark Theme (Veroboard) |
+| :---: | :---: | :---: |
+| ![Bench Dark Breadboard](docs/Images/hardware_bench_setup_dark_breadboard.jpeg) | ![Bench Light Breadboard](docs/Images/hardware_bench_setup_light_breadboard.jpeg) | ![Bench Dark Veroboard](docs/Images/hardware_bench_setup_dark_veroboard.jpeg) |
+
+---
+
+## 2. System Architecture Overview
 
 The system operates as a real-time **two-node distributed cockpit**:
 
-1. **Embedded Cluster Node (ESP32-S3):** Acquires physical throttle, fuel, battery, ambient light, gear, turn-signal, drive-mode, and theme-switch inputs over a shared `I2C_NUM_0` bus; executes deterministic drivetrain and fuel-economy modeling; renders a `800×480` 16-bit RGB565 HMI on the 5-inch LCD; and runs a multi-service `NimBLE` GATT server (`Cluster-BLE`).
+1. **Embedded Cluster Node (ESP32-S3):** Acquires physical throttle, fuel, battery, ambient light, gear, turn-signal, drive-mode, and theme-switch inputs over a shared `I2C_NUM_0` bus; executes deterministic drivetrain and fuel-economy modeling; renders an `800×480` 16-bit RGB565 HMI on the 5-inch LCD; and runs a multi-service `NimBLE` GATT server (`Cluster-BLE`).
 2. **Mobile Companion Node (Android):** Runs a `connectedDevice` foreground service (`ClusterBleService`) paired with a `NotificationListenerService` (`PhoneAlertListenerService`) and `OsmAnd` V2 AIDL client to stream turn-by-turn navigation frames, live call/message alerts, and tell-tale controls to the cluster while receiving live vehicle telemetry.
 
 ```
@@ -89,7 +106,7 @@ The system operates as a real-time **two-node distributed cockpit**:
 
 ---
 
-## 2. Development Phases & Engineering Roadmap
+## 3. Development Phases & Engineering Roadmap
 
 The project was engineered and validated across **six structured phases**:
 
@@ -129,20 +146,31 @@ The project was engineered and validated across **six structured phases**:
 
 ---
 
-## 3. Complete Repository & File Hierarchy
+## 4. Complete Repository & File Hierarchy
 
 ```text
-visteon-project-main/
+ChronoLink-5-Digital-Cockpit/
 ├── .gitignore                              # Excludes .pio/, Android build/, IDE caches from Git
 ├── platformio.ini                          # Build configs: bench_esp32s3 & target_esp32s3_lcd5
 ├── README.md                               # Complete system architecture & build documentation
 │
-├── docs/                                   # Engineering documentation & requirements
+├── docs/                                   # Engineering documentation, APK & bench photos
+│   ├── Cluster BLE Companion.apk           # Prebuilt Android companion APK ready for installation
 │   ├── BACKLOG.md                          # Feature tracking & completion checklist
 │   ├── nav_ble_research.md                 # BLE GATT & navigation protocol specification
 │   ├── requirements.md                     # Functional requirements (FR-1 through FR-6)
 │   ├── WORK_LOG.md                         # Chronological engineering & debugging log
-│   └── archive/                            # Historical milestone logs
+│   ├── archive/                            # Historical milestone logs
+│   └── Images/                             # Hardware wiring, LCD dashboard & app screenshots
+│       ├── android_companion_app.jpeg
+│       ├── cluster_lcd_dashboard_dark.jpeg
+│       ├── cluster_lcd_dashboard_light.jpeg
+│       ├── hardware_I2C_peripherals_setup_breadboard.jpeg
+│       ├── hardware_I2C_peripherals_setup_veroboard.jpeg
+│       ├── hardware_bench_full_setup_breadboard.jpeg
+│       ├── hardware_bench_setup_dark_breadboard.jpeg
+│       ├── hardware_bench_setup_dark_veroboard.jpeg
+│       └── hardware_bench_setup_light_breadboard.jpeg
 │
 ├── include/                                # ESP32-S3 C++ header interfaces & board configs
 │   ├── ble_config.h                        # BLE device name ("Cluster-BLE"), UUIDs, intervals
@@ -206,7 +234,7 @@ visteon-project-main/
 
 ---
 
-## 4. Hardware Pinout, I2C Bus & Sensor Mechanics
+## 5. Hardware Pinout, I2C Bus & Sensor Mechanics
 
 ### I2C Bus Connections (`I2C_NUM_0`)
 
@@ -245,7 +273,7 @@ Both external breakout boards connect in parallel to the Waveshare ESP32-S3 boar
 
 ---
 
-## 5. Drivetrain, Gear-Speed Capping, RPM & Range Physics
+## 6. Drivetrain, Gear-Speed Capping, RPM & Range Physics
 
 All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/main.cpp`:
 
@@ -269,6 +297,7 @@ All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/ma
    $$
    \text{RPM}_{\text{neutral}} = 1300 + \text{effThrottle} \times 7200 \quad (\text{up to } 8500\text{ RPM})
    $$
+
 2. **In-Gear Steep RPM (`gear 1..6`):** RPM scales steeply from idle (`1300 RPM`) to redline (`9500 RPM`) relative to the selected gear's speed cap:
 
    $$
@@ -276,8 +305,11 @@ All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/ma
    $$
 
    where $k_{\text{mode}} = 0.96$ (`ECO`), $1.00$ (`NORM`), and $1.03$ (`SPRT`).
+
 3. **Instantaneous Fuel Economy (`FUEL RANGE` in `km/L`) & `EST RANGE` (`km`):**
+
    * In Neutral or at `0 km/h`, `fuel_economy_kmpl = 0.0` (`--.- km/L`) and `est_range_km = 0 km`.
+
    * In Gears `1`–`6`, each gear defines an optimal cruising speed ($v_{\text{cruise}} \in \{20, 38, 58, 78, 98, 112\}\text{ km/h}$) and base efficiency ($\eta_{\text{base}} \in \{16.5, 22.5, 27.5, 31.5, 34.5, 36.5\}\text{ km/L}$), adjusted for off-cruise deviation, aerodynamic drag above `120 km/h`, high-RPM enrichment above `6500 RPM`, and mode multiplier ($1.10\times$ `ECO`, $1.00\times$ `NORM`, $0.88\times$ `SPRT`):
 
      $$
@@ -290,7 +322,7 @@ All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/ma
 
 ---
 
-## 6. Dual-Authority Display Theme & BLE Delta Arbitration
+## 7. Dual-Authority Display Theme & BLE Delta Arbitration
 
 * **Theme Authority (`P6` SPDT):**
   * When `P6` is `HIGH` (`pcf=0xFF`), `theme_auto_mode = true` (`AUTO` badge on LCD): `A3` LDR readings below `1800` switch to Dark mode; readings above `2800` switch to Light mode. `P7` and mobile theme buttons are ignored.
@@ -299,7 +331,7 @@ All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/ma
 
 ---
 
-## 7. Software Stack, Toolchains & Dependencies
+## 8. Software Stack, Toolchains & Dependencies
 
 ### Embedded Firmware (VS Code + PlatformIO)
 
@@ -317,9 +349,9 @@ All drivetrain equations reside in `updateDrivetrainAndEconomy()` inside `src/ma
 
 ---
 
-## 8. How to Build & Flash Firmware (VS Code + PlatformIO)
+## 9. How to Build & Flash Firmware (VS Code + PlatformIO)
 
-1. **Open the Project:** Open the root `visteon-project-main` folder in **VS Code** and select **`env:target_esp32s3_lcd5`** on the bottom status bar.
+1. **Open the Project:** Open the root repository folder in **VS Code** and select **`env:target_esp32s3_lcd5`** on the bottom status bar.
 2. **Clean Build & Driver Symbol Check:** Whenever switching environments or modifying I2C drivers, delete `.pio\build\target_esp32s3_lcd5` so no stale `driver_ng` object files remain:
 
 ```powershell
@@ -348,7 +380,11 @@ Instrument Cluster - BLE + LCD + HW Target
 
 ---
 
-## 9. How to Build & Install the Android App (Android Studio / Gradle)
+## 10. How to Build & Install the Android App (Android Studio / Gradle)
+
+### Direct APK Download (Prebuilt)
+
+* Download the prebuilt installer directly from [`docs/Cluster BLE Companion.apk`](docs/Cluster%20BLE%20Companion.apk) in this repository and install it on any Android 8.0+ (`API 26+`) smartphone.
 
 ### Option A — Build via Command Line (PowerShell / Bash)
 
@@ -367,7 +403,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 ### Option B — Build via Android Studio
 
-1. Open the `android/` subdirectory in **Android Studio** (`File → Open → visteon-project-main/android`).
+1. Open the `android/` subdirectory in **Android Studio** (`File → Open → ChronoLink-5-Digital-Cockpit/android`).
 2. Allow Gradle Sync to complete (`JDK 17`).
 3. Click **Build → Build Bundle(s) / APK(s) → Build APK(s)** (or click **Run ▶** with your phone connected).
 
@@ -379,7 +415,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 ---
 
-## 10. Serial Debug Console & Host Unit Testing
+## 11. Serial Debug Console & Host Unit Testing
 
 ### Interactive USB Serial Commands (`115200` baud)
 
@@ -412,7 +448,7 @@ chmod +x tests/run_host_tests.sh
 
 ---
 
-## 11. Team & Contributions
+## 12. Team & Contributions
 
 | Team Member | Role / Focus Area |
 | :--- | :--- |
