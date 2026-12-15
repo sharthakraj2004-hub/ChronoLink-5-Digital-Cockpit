@@ -2,7 +2,7 @@
 
 **Team:** Team ChronoDrive\
 **Members:** Sharthak Raj, Pratham P Anandhalli, Adarsh M\
-**Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)
+**Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)\
 **Demo Videos (Google Drive):** [Watch Hardware Setup & Creative Features Videos](https://drive.google.com/drive/folders/1HY-rTSSjHDoVAG7uTjXfChp7o-LjHGji?usp=sharing)
 
 A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare `ESP32-S3-No-Touch-LCD-5` (`800×480` RGB565 parallel display)** integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
