@@ -3,6 +3,7 @@
 **Team:** Team ChronoDrive\
 **Members:** Sharthak Raj, Pratham P Anandhalli, Adarsh M\
 **Repository:** [github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit](https://github.com/sharthakraj2004-hub/ChronoLink-5-Digital-Cockpit)
+**Demo Videos (Google Drive):** [Watch Hardware Setup & Creative Features Videos](https://drive.google.com/drive/folders/1HY-rTSSjHDoVAG7uTjXfChp7o-LjHGji?usp=sharing)
 
 A full-stack embedded automotive dashboard and Android companion ecosystem built on the **Waveshare `ESP32-S3-No-Touch-LCD-5` (`800×480` RGB565 parallel display)** integrated with external I2C analog/digital hardware (**ADS1115 16-bit ADC** and **PCF8574T 8-bit I/O Expander**) and a native **Kotlin Android Companion App** over **Bluetooth Low Energy (BLE)**.
 
@@ -26,6 +27,12 @@ A full-stack embedded automotive dashboard and Android companion ecosystem built
 ---
 
 ## 1. Hardware Setup, Dashboard UI & Bench Results
+
+### Video Demonstrations (`Google Drive`)
+
+* **Folder Link:** [ChronoLink 5" Digital Cockpit — Video Demonstrations](https://drive.google.com/drive/folders/1HY-rTSSjHDoVAG7uTjXfChp7o-LjHGji?usp=sharing)
+* **Video 1 — Hardware Wiring & Minimum Requirements (`01_ChronoLink_5_Hardware_Setup_and_Core_Requirements_Demo.mp4`):** End-to-end walkthrough starting from scratch—connecting the `ESP32-S3-No-Touch-LCD-5`, `ADS1115` 16-bit ADC, and `PCF8574T` I/O expander over `I2C_NUM_0`, flashing firmware, and demonstrating all minimum specifications (`5"` display, battery & fuel analog monitoring, BLE GATT connection, and turn-by-turn navigation).
+* **Video 2 — Additional Creative Features & Drivetrain Simulation (`02_ChronoLink_5_Creative_Features_and_Drivetrain_Demo.mp4`):** Demonstration of the team's extended features—coupled 6-speed gearbox and `ECO`/`NORM`/`SPRT` drive-mode speed capping, Neutral `0 km/h` free-revving and mode-change safety interlock, live fuel economy (`km/L`) and estimated range (`km`), `AUTO` (LDR) vs. `MANUAL` Dark/Light theme switching, and live incoming call/message alerts.
 
 ### Full Bench Prototype (`ESP32-S3-No-Touch-LCD-5` No-Touch + `ADS1115` + `PCF8574T`)
 
